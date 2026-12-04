@@ -130,10 +130,13 @@ When updating manually, replace only these three files and keep `data.json` and 
 
 Recordings go to `LexVoice/录音` and notes to `LexVoice/转写纪要` by default. Both can be changed in settings.
 
-## What's new in 3.1.3
+## What's new in 3.2.1
 
-- Built-in meeting notes can bring together remarks that answer the same question, even when they occur at different points in the discussion.
-- Notes may use a table when comparing items side by side makes a point clearer and the recording supports the comparison. They can use lists for parallel points and paragraphs for reasoning, context and exceptions. The prompts discourage filling gaps with guesses.
+- DeepSeek can be chosen for live transcription, post-meeting transcription and audio import.
+- A meeting whose transcription had finished no longer gets stuck on "Transcription incomplete". Meetings stuck this way return to "ready to organize" the next time you open Obsidian.
+- Retry on a failed organization step now sends a new request. When a model returns no text because reasoning used the whole output limit, the task says so and tells you what to change.
+- Using Retry, Stop or Cancel in Tasks no longer stops a meeting that is still recording, and recording really pauses when the audio input drops.
+- Finished notes no longer turn back into "to organize" after a prompt or template update.
 
 ## Requirements
 
@@ -144,12 +147,14 @@ Recordings go to `LexVoice/录音` and notes to `LexVoice/转写纪要` by defau
 
 | Use | Services |
 |---|---|
-| Transcription and AI | SiliconFlow, Alibaba Cloud Bailian, OpenAI, Xiaomi MiMo |
-| AI only | DeepSeek, Moonshot / Kimi, Zhipu GLM, Volcengine Ark, Tencent Hunyuan, MiniMax, Baidu Qianfan, OpenRouter, Google Gemini and others |
+| Transcription and AI | SiliconFlow, Alibaba Cloud Bailian, OpenAI, Xiaomi MiMo, DeepSeek |
+| AI only | Moonshot / Kimi, Zhipu GLM, Volcengine Ark, Tencent Hunyuan, MiniMax, Baidu Qianfan, OpenRouter, Google Gemini and others |
 | Local | A local transcription service, Ollama, LM Studio, a local OpenAI-compatible service |
 | Custom | Any OpenAI-compatible AI service |
 
 To use different services for different tasks, add them under **Model services**, then choose them in **Transcription & AI**.
+
+Select DeepSeek as the transcription service. The service detects the language and requires no model name. Each request accepts up to 120 seconds and 8 MiB of audio. LexVoice splits longer recordings locally and transcribes the chunks in order. To use DeepSeek for post-meeting transcription, turn off speaker identification. [DeepSeek ASR documentation](https://api-docs.deepseek.com/zh-cn/guides/asr/)
 
 The interface follows Obsidian's language and is available in Chinese, English and Japanese.
 
